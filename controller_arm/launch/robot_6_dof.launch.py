@@ -16,8 +16,10 @@ from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
 
-    urdf_file = os.path.join('/home/naina-si3521/arm_ws/src/controller_arm/urdf/robot_model_6_dof.urdf.xacro')
-    config_file=os.path.join("/home/naina-si3521/arm_ws/src/controller_arm/config/r6bot_controller.yaml")
+    package_share = get_package_share_directory('controller_arm')
+    urdf_file = os.path.join(package_share, 'urdf', 'robot_model_6_dof.urdf.xacro')
+    config_file = os.path.join(package_share, 'config', 'r6bot_controller.yaml')
+    rviz_file = os.path.join(package_share, 'config', 'robot_6_dof.rviz')
 
 
     # Mock hardware instead of the Gazebo plugin, since there is no simulator here
@@ -80,7 +82,7 @@ def generate_launch_description():
         name='rviz2',
         output='screen',
         parameters=[{'use_sim_time': True}],
-        arguments=['-d', '/home/naina-si3521/arm_ws/src/controller_arm/config/robot_6_dof.rviz']
+        arguments=['-d', rviz_file]
     )
 
     joint_state_publisher_gui_node = Node(
@@ -102,7 +104,6 @@ def generate_launch_description():
         rviz,
         # joint_state_publisher_gui_node
     ])
-
 
 
 

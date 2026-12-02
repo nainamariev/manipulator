@@ -97,7 +97,7 @@ def generate_launch_description():
     ros2_control_node = Node(
         package="controller_manager",
         executable="ros2_control_node",
-        parameters=['/home/naina-si3521/arm_ws/src/uf5_moveit/config/ros2_controllers.yaml'],
+        parameters=[os.path.join(moveit_cfg_pkg, "config", "ros2_controllers.yaml")],
         remappings=[
             ("/controller_manager/robot_description", "/robot_description"),
         ],

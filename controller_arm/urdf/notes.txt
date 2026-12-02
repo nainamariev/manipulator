@@ -47,8 +47,8 @@ BASIC LAUNCH FILE
 
 # def generate_launch_description():
 #     # Paths to the files
-#     urdf_file = os.path.join('/home/naina-si3521/arm_ws/src/urdf_tutorial/urdf/robot_model_6_dof.urdf.xacro')
-#     config_file=os.path.join("/home/naina-si3521/arm_ws/src/urdf_tutorial/config/r6bot_controller.yaml")
+#     urdf_file = os.path.join(get_package_share_directory('urdf_tutorial'), 'urdf', 'robot_model_6_dof.urdf.xacro')
+#     config_file = os.path.join(get_package_share_directory('urdf_tutorial'), 'config', 'r6bot_controller.yaml')
 
 #     # Create the LaunchDescription
 #     ld = LaunchDescription()
@@ -89,7 +89,7 @@ BASIC LAUNCH FILE
 #         name='rviz2',
 #         output='screen',
 #         parameters=[{'use_sim_time': True}],
-#         arguments=['-d', '/home/naina-si3521/arm_ws/src/urdf_tutorial/config/robot_6_dof.rviz']
+#         arguments=['-d', os.path.join(get_package_share_directory('urdf_tutorial'), 'config', 'robot_6_dof.rviz')]
 #     )
 
 #     joint_state_publisher_gui_node = Node(

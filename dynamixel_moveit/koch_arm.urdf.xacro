@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="koch_arm">
-    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+    <xacro:arg name="initial_positions_file" default="$(find dynamixel_moveit)/config/initial_positions.yaml" />
 
     <!-- Import koch_arm urdf file -->
-    <xacro:include filename="/home/naina-si3521/arm_ws/src/arm_description2/urdf/koch_arm.urdf" />
+    <xacro:include filename="$(find arm_description2)/urdf/koch_arm.urdf" />
 
     <!-- Import control_xacro -->
     <xacro:include filename="koch_arm.ros2_control.xacro" />
@@ -12,7 +12,7 @@
     <xacro:koch_arm_ros2_control name="GazeboSystem" initial_positions_file="$(arg initial_positions_file)"/>
     <gazebo>
       <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
-        <parameters>/home/naina-si3521/arm_ws/src/dynamixel_moveit/config/ros2_controllers.yaml</parameters>
+        <parameters>$(find dynamixel_moveit)/config/ros2_controllers.yaml</parameters>
       </plugin>
     </gazebo>
 

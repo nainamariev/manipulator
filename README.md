@@ -95,6 +95,16 @@ Display the arm in RViz with a joint-state GUI (no hardware connection):
 ros2 launch arm_description2 display.launch.py
 ```
 
+For the optional hand-camera demo (requires `v4l2_camera`, `rqt_image_view`,
+and MediaPipe):
+
+```bash
+ros2 launch arm_description2 h_launch.py
+```
+
+If MediaPipe is installed in a Python virtual environment, set
+`ARM_DESCRIPTION2_VENV` to that environment's path before launching.
+
 Start the Koch arm's ros2_control stack on physical Dynamixel hardware:
 
 ```bash

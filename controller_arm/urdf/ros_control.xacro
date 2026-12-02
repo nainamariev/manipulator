@@ -50,13 +50,12 @@
     <!-- Gazebo Classic version; swap name/filename for Gz Sim -->
     <gazebo>
       <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
-        <parameters>/home/naina-si3521/arm_ws/src/controller_arm/config/r6bot_controller.yaml</parameters>
+        <parameters>$(find controller_arm)/config/r6bot_controller.yaml</parameters>
       </plugin>
     </gazebo>
   </xacro:macro>
 
 </robot>
-
 
 
 
