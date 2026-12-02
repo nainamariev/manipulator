@@ -1,0 +1,7 @@
+<library path="controller_arm">
+  <class name="my_arm_controller/MyArmController"
+         type="my_arm_controller::MyArmController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>Custom arm controller</description>
+  </class>
+</library>

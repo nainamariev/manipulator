@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: ur_description
+    relative_path: urdf/fin.urdf
+  srdf:
+    relative_path: config/ur5.srdf
+  package_settings:
+    author_name: naina
+    author_email: naina@google.com
+    generated_timestamp: 1793164894

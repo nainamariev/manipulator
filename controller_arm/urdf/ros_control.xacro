@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="arm_joint_if" params="jname lower upper">
+    <joint name="${jname}">
+      <command_interface name="position">
+        <param name="min">${lower}</param>
+        <param name="max">${upper}</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- <xacro:macro name="arm_transmission" params="joint">
+    <transmission name="${joint}_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="${joint}">
+        <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="${joint}_motor">
+        <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+  </xacro:macro> -->
+
+  <xacro:macro name="robot_6_dof" params="name sim_plugin">
+    <ros2_control name="${name}" type="system">
+      <hardware>
+        <plugin>${sim_plugin}</plugin>
+      </hardware>
+      <xacro:arm_joint_if jname="j1" lower="${-2*pi}" upper="${2*pi}"/>
+      <xacro:arm_joint_if jname="j2" lower="${-pi/2}" upper="${pi/2}"/>
+      <xacro:arm_joint_if jname="j3" lower="${-pi/2}" upper="${pi/2}"/>
+      <xacro:arm_joint_if jname="j4" lower="${-pi/2}" upper="${pi/2}"/>
+      <xacro:arm_joint_if jname="j5" lower="${-pi}"   upper="${pi}"/>
+      <xacro:arm_joint_if jname="j6" lower="${-2*pi}" upper="${2*pi}"/>
+    </ros2_control>
+
+    <!-- <xacro:arm_transmission joint="j1"/>
+    <xacro:arm_transmission joint="j2"/>
+    <xacro:arm_transmission joint="j3"/>
+    <xacro:arm_transmission joint="j4"/>
+    <xacro:arm_transmission joint="j5"/>
+    <xacro:arm_transmission joint="j6"/> -->
+
+    <!-- Gazebo Classic version; swap name/filename for Gz Sim -->
+    <gazebo>
+      <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+        <parameters>/home/naina-si3521/arm_ws/src/controller_arm/config/r6bot_controller.yaml</parameters>
+      </plugin>
+    </gazebo>
+  </xacro:macro>
+
+</robot>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

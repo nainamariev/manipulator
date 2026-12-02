@@ -1,0 +1,25 @@
+# Goal
+string planning_group
+string reference_frame
+string end_effector_link
+ 
+# Choose either "pose" or "joint"
+string target_type
+ 
+# Used when target_type == "pose"
+geometry_msgs/Pose pick_pose
+geometry_msgs/Pose place_pose
+ 
+# Used when target_type == "joint"
+float64[] pick_joints
+float64[] place_joints
+ 
+---
+
+# Result
+bool success
+string message
+ 
+---
+# Feedback
+string stage

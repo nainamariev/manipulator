@@ -1,0 +1,126 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="koch_arm_ros2_control" params="name initial_positions_file chain1_port chain2_port">
+    <xacro:property name="initial_positions" value="${xacro.load_yaml(initial_positions_file)['initial_positions']}"/>
+
+    <ros2_control name="${name}_chain1" type="system">
+      <hardware>
+        <plugin>dynamixel_hardware_interface/DynamixelHardware</plugin>
+        <param name="dynamixel_model_folder">/param/dxl_model</param>
+        <param name="port_name">${chain1_port}</param>
+        <param name="baud_rate">1000000</param>
+        <param name="number_of_joints">2</param>
+        <param name="number_of_transmissions">2</param>
+        <param name="disable_torque_at_init">true</param>
+      </hardware>
+      <joint name="Revolute1">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">${initial_positions['Revolute1']}</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="Revolute2">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">${initial_positions['Revolute2']}</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+      <gpio name="dxl1">
+        <param name="type">dxl</param>
+        <param name="ID">1</param>
+        <param name="Drive Mode">0</param>
+        <param name="Operating Mode">3</param>
+        <param name="Torque Enable">1</param>
+        <command_interface name="Goal Position"/>
+        <state_interface name="Present Position"/>
+      </gpio>
+      <gpio name="dxl2">
+        <param name="type">dxl</param>
+        <param name="ID">2</param>
+        <param name="Drive Mode">0</param>
+        <param name="Operating Mode">3</param>
+        <param name="Torque Enable">1</param>
+        <command_interface name="Goal Position"/>
+        <state_interface name="Present Position"/>
+      </gpio>
+    </ros2_control>
+
+    <ros2_control name="${name}_chain2" type="system">
+      <hardware>
+        <plugin>dynamixel_hardware_interface/DynamixelHardware</plugin>
+        <param name="dynamixel_model_folder">/param/dxl_model</param>
+        <param name="port_name">${chain2_port}</param>
+        <param name="baud_rate">1000000</param>
+        <param name="number_of_joints">4</param>
+        <param name="number_of_transmissions">4</param>
+        <param name="disable_torque_at_init">true</param>
+      </hardware>
+      <joint name="Revolute3">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">${initial_positions['Revolute3']}</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="Revolute4">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">${initial_positions['Revolute4']}</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="Revolute5">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">${initial_positions['Revolute5']}</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="Revolute6">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">${initial_positions['Revolute6']}</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+      <gpio name="dxl3">
+        <param name="type">dxl</param>
+        <param name="ID">3</param>
+        <param name="Drive Mode">1</param>
+        <param name="Operating Mode">3</param>
+        <param name="Torque Enable">1</param>
+        <command_interface name="Goal Position"/>
+        <state_interface name="Present Position"/>
+      </gpio>
+      <gpio name="dxl4">
+        <param name="type">dxl</param>
+        <param name="ID">4</param>
+        <param name="Drive Mode">1</param>
+        <param name="Operating Mode">3</param>
+        <param name="Torque Enable">1</param>
+        <command_interface name="Goal Position"/>
+        <state_interface name="Present Position"/>
+      </gpio>
+      <gpio name="dxl5">
+        <param name="type">dxl</param>
+        <param name="ID">5</param>
+        <param name="Drive Mode">1</param>
+        <param name="Operating Mode">3</param>
+        <param name="Torque Enable">1</param>
+        <command_interface name="Goal Position"/>
+        <state_interface name="Present Position"/>
+      </gpio>
+      <gpio name="dxl6">
+        <param name="type">dxl</param>
+        <param name="ID">6</param>
+        <param name="Drive Mode">0</param>
+        <param name="Operating Mode">3</param>
+        <param name="Torque Enable">1</param>
+        <command_interface name="Goal Position"/>
+        <state_interface name="Present Position"/>
+      </gpio>
+    </ros2_control>
+  </xacro:macro>
+</robot>

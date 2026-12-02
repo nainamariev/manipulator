@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ur5">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import ur5 urdf file -->
+    <xacro:include filename="$(find ur_description)/urdf/fin.urdf" />
+
+    <!-- Import control_xacro -->
+    <xacro:include filename="ur5.ros2_control.xacro" />
+
+
+    <xacro:ur5_ros2_control name="GazeboSystem" initial_positions_file="$(arg initial_positions_file)"/>
+    <gazebo>
+      <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+        <parameters>/home/naina-si3521/arm_ws/src/uf5_moveit/config/ros2_controllers.yaml</parameters>
+      </plugin>
+    </gazebo>
+</robot>

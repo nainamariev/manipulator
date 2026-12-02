@@ -1,0 +1,27 @@
+# ROS 2 and local build artifacts
+**/build/
+**/install/
+**/log/
+**/__pycache__/
+**/*.py[cod]
+
+# IDE state and generated databases
+**/.vscode/
+**/*.db
+**/*.db-*
+
+# Workspace clones maintained upstream; see README.md
+/dynamixel_hardware_interface/
+/dynamixel_interfaces/
+/universal/
+/urdf_tutorial/
+
+# Third-party model assets are not redistributed without confirmed licensing.
+/arm_description2/marker/
+
+# Workspace-only notes and archives
+/controller_arm.zip
+/readme.txt
+/run.txt
+/spawnurdf.txt
+/.vscode/

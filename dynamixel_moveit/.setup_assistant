@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: arm_description2
+    relative_path: urdf/koch_arm.urdf
+  srdf:
+    relative_path: config/koch_arm.srdf
+  package_settings:
+    author_name: naina
+    author_email: nainamariev@gmail.com
+    generated_timestamp: 1791443086
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity

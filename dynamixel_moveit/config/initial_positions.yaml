@@ -1,0 +1,9 @@
+# Default initial positions for koch_arm's ros2_control fake system
+
+initial_positions:
+  Revolute1: 0.0
+  Revolute2: 0.0
+  Revolute3: 0.0
+  Revolute4: 0.0
+  Revolute5: 0.0
+  Revolute6: 0.0

@@ -1,0 +1,5 @@
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+python3 /home/naina-si3521/arm_ws/src/arm_description2/scripts/h.py
+
+in vscode terminal
